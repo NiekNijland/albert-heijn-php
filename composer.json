@@ -22,7 +22,7 @@
         "ext-dom": "*",
         "ext-json": "*",
         "ext-mbstring": "*",
-        "guzzlehttp/guzzle": "^7.0",
+        "guzzlehttp/guzzle": "^8.6",
         "psr/simple-cache": "^3.0"
     },
     "require-dev": {
