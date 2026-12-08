@@ -1,0 +1,36 @@
+name: Live Tests
+
+on:
+  schedule:
+    - cron: '0 8 * * 1' # Mondays at 08:00 UTC
+  workflow_dispatch: # Allow manual trigger from GitHub UI
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    name: Live API (public data only)
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: dom, libxml, mbstring
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction
+
+      - name: Execute live tests
+        env:
+          AH_LIVE_TESTS: '1'
+        run: vendor/bin/phpunit --testsuite Live --no-coverage

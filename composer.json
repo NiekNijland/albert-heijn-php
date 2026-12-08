@@ -1,0 +1,70 @@
+{
+    "name": "nieknijland/albert-heijn-php",
+    "description": "Unofficial PHP client for the Albert Heijn mobile API and public website",
+    "keywords": [
+        "albert heijn",
+        "ah",
+        "appie",
+        "groceries",
+        "bonus"
+    ],
+    "homepage": "https://github.com/nieknijland/albert-heijn-php",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "NiekNijland",
+            "email": "niek@nijland.cc",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "ext-dom": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.0",
+        "psr/simple-cache": "^3.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^10.3",
+        "rector/rector": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "NiekNijland\\AlbertHeijn\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "NiekNijland\\AlbertHeijn\\Tests\\": "tests"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit --testsuite=Unit --no-coverage",
+        "test-live": "AH_LIVE_TESTS=1 vendor/bin/phpunit --testsuite=Live --no-coverage",
+        "test-all": "vendor/bin/phpunit --no-coverage",
+        "test-coverage": "vendor/bin/phpunit --testsuite=Unit --coverage",
+        "golden": "php scripts/generate-golden.php",
+        "format": "vendor/bin/pint",
+        "analyse": "vendor/bin/phpstan analyse",
+        "rector": "vendor/bin/rector process",
+        "rector:dry-run": "vendor/bin/rector process --dry-run",
+        "pint": "vendor/bin/pint",
+        "codestyle": [
+            "@rector",
+            "@pint",
+            "@analyse"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
